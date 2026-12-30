@@ -6,16 +6,15 @@ authors = ["Your Name <you@example.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.10"
-line-bot-sdk = "^2.4.1"
-requests-oauthlib = "^1.3.1"
+python = "^3.13"
+line-bot-sdk = "^3.28"
 
 [tool.poetry.group.dev.dependencies]
-pysen = "^0.10.3"
-isort = "^5.11.4"
-mypy = "^0.991"
-black = "^22.12.0"
-flake8 = "^6.0.0"
+pysen = "^0.12.1"
+isort = "^6.0"
+mypy = "^1.14"
+black = "^25.0"
+flake8 = "^7.0"
 
 [build-system]
 requires = ["poetry-core"]
@@ -33,7 +32,7 @@ isort_known_first_party = ["tools", "tests"]
 line_length = 120
 mypy_ignore_packages = ["tools.tests.*"]
 mypy_preset = "strict"
-py_version = "py310"
+py_version = "py313"
 
 [[tool.pysen.lint.mypy_targets]]
 paths = ["."]

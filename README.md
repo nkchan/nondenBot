@@ -57,7 +57,7 @@ $ poetry run pysen run format
 ```
 
 ## 技術的な話
-- Python 3
+- Python 3.13（AWS Lambda runtime: python3.13）
 - [Serverless Framework](https://www.serverless.com/)
 - AWS Lambda
 - AWS S3
@@ -71,3 +71,12 @@ FaaS でサクッとやってます。
 
 ## お願い
 エラーハンドリングなどなどしてない、雑なコードなので機能追加、リファクタの PR お待ちしてますー。
+
+
+## Lambda ランタイム更新時の注意
+
+`requirements.txt` は `poetry.lock` から生成してコミットしています。依存を更新したら次で再生成してください。
+
+```console
+$ poetry export -f requirements.txt --output requirements.txt --without-hashes --only main
+```

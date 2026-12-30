@@ -15,46 +15,27 @@ jobs:
   deploy:
     name: deploy
     if: github.event.pull_request.merged == true
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: "3.13"
 
-      - name: Setup Install Poetry
-        uses: snok/install-poetry@v1
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-          installer-parallel: true
+          node-version: "22"
 
-      - name: Load cached venv
-        id: cached-poetry-dependencies
-        uses: actions/cache@v3
-        with:
-          path: .venv
-          key: venv-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('poetry.lock') }}
-          restore-keys: |
-            venv-${{ steps.setup-python.outputs.python-version }}-
-
-      # TODO: 多分最後の pip install はいらない。serverless-python-requirements プラグインが requirements.txt を見て
-      #       よしなにやってくれるはずなので。検証できたら消す
-      - name: Generate artifact
+      - name: Install Serverless Framework
         run: |
-          poetry export \
-            -f requirements.txt \
-            --output requirements.txt \
-            --without-hashes
-          poetry run pip install -r requirements.txt -t ./requirements
+          npm install -g serverless@3
+          serverless plugin install --name serverless-python-requirements
 
       - name: serverless deploy
-        uses: serverless/github-action@v3.1
-        with:
-          args: -c "serverless plugin install --name serverless-python-requirements && serverless deploy -v"
-          entrypoint: /bin/sh
+        run: serverless deploy --verbose
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
