@@ -1,12 +1,17 @@
 import os
 
-from linebot import LineBotApi
-from linebot.models import TextSendMessage
+from linebot.v3.messaging import ApiClient, Configuration, MessagingApi, PushMessageRequest, TextMessage
 
 
 def post_line(text):
-    line_bot_api = LineBotApi(os.environ["CHANNEL_ACCESS_TOKEN"])
-    line_bot_api.push_message(os.environ["GROUPID"], TextSendMessage(text=text))
+    configuration = Configuration(access_token=os.environ["CHANNEL_ACCESS_TOKEN"])
+    with ApiClient(configuration) as api_client:
+        MessagingApi(api_client).push_message(
+            PushMessageRequest(
+                to=os.environ["GROUPID"],
+                messages=[TextMessage(text=text)],
+            )
+        )
 
 
 def tokyo_cron(event, context):

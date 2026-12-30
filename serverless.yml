@@ -1,9 +1,10 @@
 service: nondenBot
+frameworkVersion: '3'
 
 provider:
   name: aws
   region: ap-northeast-1
-  runtime: python3.10
+  runtime: python3.13
   lambdaHashingVersion: 20201221
   environment:
     CHANNEL_ACCESS_TOKEN: ${env:LINE_CHANNEL_ACCESS_TOKEN}
@@ -15,6 +16,7 @@ plugins:
 custom:
   pythonRequirements:
     dockerizePip: true
+    usePoetry: false
 
 functions:
   tokyo-cron:
